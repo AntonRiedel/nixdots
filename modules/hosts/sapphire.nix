@@ -18,6 +18,7 @@ in {
       nixos.audio
       nixos.bluetooth
       nixos.locale
+      nixos.zsh
 
       # nix settings
       nixos.nix-settings
@@ -73,6 +74,7 @@ in {
         hm.audio
         hm.ghostty
         hm.bash
+        hm.zsh
         hm.alias
         hm.tmux
         hm.fzf
