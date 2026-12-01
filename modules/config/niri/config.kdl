@@ -44,7 +44,7 @@ layout {
     }
 }
 
-spawn-sh-at-startup "noctalia-shell"
+spawn-sh-at-startup "noctalia"
 spawn-sh-at-startup "wl-paste --type text --watch cliphist store"
 spawn-sh-at-startup "wl-paste --type image --watch cliphist store"
 spawn-sh-at-startup "swaybg -i $HOME/nextcloud/wallpaper/arch10.jpg -m fill"
@@ -83,7 +83,7 @@ binds {
     Mod+Shift+W hotkey-overlay-title="Browser" { spawn "brave"; }
     Mod+Print hotkey-overlay-title="Screen Shot" { spawn-sh "grim -g \"$(slurp)\" - | swappy -f -"; }
     Mod+Shift+Print hotkey-overlay-title="Clipboard"{ spawn "nwg-clipman"; }
-    Mod+Ctrl+L hotkey-overlay-title="Screen Lock" {spawn-sh "noctalia-shell ipc call lockScreen lock"; }
+    Mod+Ctrl+L hotkey-overlay-title="Screen Lock" {spawn-sh "noctalia ipc call lockScreen lock"; }
     // Ctrl+Print { screenshot-screen; }
     // Alt+Print { screenshot-window; }
     // Super+Alt+L hotkey-overlay-title="Lock the Screen: swaylock" { spawn "swaylock"; }

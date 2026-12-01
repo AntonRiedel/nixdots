@@ -15,7 +15,29 @@
       font-awesome
     ];
 
-    programs.regreet.enable = true;
+    services.displayManager.regreet = {
+      enable = true;
+      theme = {
+        name = "Nordic";
+        package = pkgs.nordic;
+      };
+      iconTheme = {
+        name = "Nordzy";
+        package = pkgs.nordzy-icon-theme;
+      };
+      cursorTheme = {
+        name = "Nordzy-cursors";
+        package = pkgs.nordzy-cursor-theme;
+      };
+      settings = {
+        GTK = {
+          application_prefer_dark_theme = true;
+          theme_name = "Nordic";
+          icon_theme_name = "Nordzy";
+          cursor_theme_name = "Nordzy-cursors";
+        };
+      };
+    };
 
     services.tlp.enable = false;
     services.gnome.gnome-keyring.enable = false;
@@ -42,7 +64,8 @@
       hyprpolkitagent
       xdg-desktop-portal-gtk
       xdg-desktop-portal-gnome
-      noctalia-shell
+      xdg-desktop-portal-hyprland
+      noctalia
     ];
   };
 

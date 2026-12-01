@@ -1,6 +1,6 @@
 {inputs, ...}: {
   flake.devShells.x86_64-linux.nixroot = let
-    pkgs = inputs.nixpkgs.legacyPackages."x86_64-linux";
+    pkgs = inputs.nixpkgs-unstable.legacyPackages."x86_64-linux";
     python = pkgs.python3.withPackages (ps:
       with ps; [
         numpy

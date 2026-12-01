@@ -1,5 +1,5 @@
 -- hyprland.lua
--- Clean master layout, no decorations, noctalia-shell
+-- Clean master layout, no decorations, noctalia
 
 --------------------
 ---- MONITORS ----
@@ -34,7 +34,7 @@ local screenshot = 'grim -g "$(slurp)" - | swappy -f -'
 ---- AUTOSTART ----
 -------------------
 
--- hl.exec_once("noctalia-shell")
+-- hl.exec_once("noctalia")
 -- hl.exec_once("wl-paste --type text --watch cliphist store")
 -- hl.exec_once("wl-paste --type image --watch cliphist store")
 -- hl.exec_once("swaybg -i $HOME/nextcloud/wallpaper/arch10.jpg -m fill")
@@ -42,7 +42,7 @@ local screenshot = 'grim -g "$(slurp)" - | swappy -f -'
 -- hl.exec_once("nm-applet")
 
 hl.on("hyprland.start", function()
-        hl.exec_cmd("noctalia-shell")
+        hl.exec_cmd("noctalia")
         hl.exec_cmd("wl-paste --type text --watch cliphist store")
         hl.exec_cmd("wl-paste --type image --watch cliphist store")
         hl.exec_cmd("swaybg -i $HOME/nextcloud/wallpaper/arch10.jpg -m fill")

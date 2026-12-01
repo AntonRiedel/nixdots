@@ -57,7 +57,6 @@ in {
       "btrfs"
     ];
 
-    boot.initrd.systemd.enable = true;
     boot.initrd.kernelModules = [
       "amdgpu"
     ];

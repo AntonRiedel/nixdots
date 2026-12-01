@@ -39,7 +39,7 @@
         kanshi
         xdg-desktop-portal-gtk
         xdg-desktop-portal-gnome
-        unstable.noctalia-shell
+        unstable.noctalia
       ];
     };
 

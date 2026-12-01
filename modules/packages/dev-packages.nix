@@ -19,7 +19,7 @@
         bash-language-server
         nixd
         texlab
-        ltex-ls
+        ltex-ls-plus
       ];
     };
 }
