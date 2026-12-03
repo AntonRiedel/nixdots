@@ -15,6 +15,7 @@ in {
       nixos.boot
       nixos.sapphire-filesystem
       nixos.networkmanager
+      nixos.gui-packages
       nixos.audio
       nixos.bluetooth
       nixos.locale
@@ -33,7 +34,6 @@ in {
       # nixos.niri
       nixos.hyprland
       nixos.packages
-      nixos.flatpak
       nixos.dual-function-keys
       nixos.virtualization
       nixos.tailscale

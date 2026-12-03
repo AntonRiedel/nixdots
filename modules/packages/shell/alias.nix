@@ -4,7 +4,7 @@
     { ... }:
     {
       home.shellAliases = {
-        nixroot = "nix develop $HOME/nixdots#nixroot";
+        nixroot = ''nix develop "$HOME/nixdots#nixroot"'';
         ls = "ls --color";
         ll = "ls -la";
         rr = "rsync -auhcz --partial --info=progress2";

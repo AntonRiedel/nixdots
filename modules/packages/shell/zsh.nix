@@ -19,6 +19,9 @@
         defaultKeymap = "viins";
         autosuggestion.enable = true;
         syntaxHighlighting.enable = true;
+
+        # EXTENDED_GLOB makes '#' a glob char; don't glob flake refs like .#foo
+        shellAliases.nix = "noglob nix";
         historySubstringSearch = {
           enable = true;
           searchUpKey = [ "^[[A" "^[OA" ];
