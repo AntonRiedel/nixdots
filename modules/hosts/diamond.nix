@@ -38,7 +38,7 @@ in {
       nixos.gaming
       nixos.gui-packages
       nixos.dual-function-keys
-      nixos.virtualization
+      nixos.containers
       nixos.tailscale
       nixos.fwupd
     ];

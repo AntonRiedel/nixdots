@@ -54,8 +54,9 @@
         vim.utility.smart-splits.enable = true;
         vim.luaConfigRC.smart-splits = ''
           -- autodetection checks $TERM_PROGRAM == "tmux", which tmux never
-          -- sets (Ghostty leaves it as "ghostty"), so force it instead.
-          vim.g.smart_splits_multiplexer_integration = 'tmux'
+          -- sets (Ghostty leaves it as "ghostty"), so force it instead --
+          -- but only inside tmux, otherwise it warns about a missing pane ID.
+          vim.g.smart_splits_multiplexer_integration = vim.env.TMUX and 'tmux' or false
 
           local ss = require('smart-splits')
           vim.keymap.set('n', '<M-h>', ss.move_cursor_left)
@@ -196,6 +197,64 @@
             };
           };
         };
+
+        # ── Org mode ──────────────────────────────────────────────────────
+        # Files live in Nextcloud so they sync (and work with Orgzly/Beorg).
+        # Default keymaps use the <leader>o prefix: <leader>oa agenda,
+        # <leader>oc capture, <leader>ot tags, cit cycle TODO state, ...
+        vim.notes.orgmode = {
+          enable = true;
+          setupOpts = {
+            org_agenda_files = ["~/nextcloud/org/**/*"];
+            org_default_notes_file = "~/nextcloud/org/inbox.org";
+            org_todo_keywords = ["TODO(t)" "NEXT(n)" "WAITING(w)" "|" "DONE(d)" "CANCELLED(c)"];
+            org_log_done = "time";
+            org_hide_leading_stars = true;
+            org_hide_emphasis_markers = true;
+            org_startup_indented = true;
+            org_agenda_span = "week";
+            org_capture_templates = {
+              t = {
+                description = "Task";
+                template = "* TODO %?\n  %u";
+                target = "~/nextcloud/org/inbox.org";
+              };
+              n = {
+                description = "Note";
+                template = "* %?\n  %u";
+                target = "~/nextcloud/org/notes.org";
+              };
+              j = {
+                description = "Journal";
+                template = "* %<%H:%M> %?";
+                target = "~/nextcloud/org/journal.org";
+                datetree = true;
+              };
+            };
+          };
+        };
+
+        # orgmode ships its own blink-cmp source (tags, TODO keywords, #+ directives, ...)
+        vim.autocomplete.blink-cmp.setupOpts.sources = {
+          per_filetype.org = ["orgmode"];
+          providers.orgmode = {
+            name = "Orgmode";
+            module = "orgmode.org.autocompletion.blink";
+            fallbacks = ["buffer"];
+          };
+        };
+
+        vim.luaConfigRC.orgmode-buffer = ''
+          vim.api.nvim_create_autocmd("FileType", {
+            pattern = "org",
+            callback = function()
+              vim.opt_local.conceallevel = 2
+              vim.opt_local.concealcursor = "nc"
+              vim.opt_local.wrap = true
+              vim.opt_local.linebreak = true
+            end,
+          })
+        '';
 
         # ── Ansible ───────────────────────────────────────────────────────
         vim.luaConfigRC.ansible = ''
