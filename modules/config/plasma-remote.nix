@@ -73,7 +73,10 @@
   # clients only have to trust it once. The service won't start until the
   # password file exists.
   #
-  # Port 3389 is NOT opened here: the host decides who may reach it.
+  # Listens on 127.0.0.1 only; reach it through an SSH tunnel:
+  #   ssh -L 3389:localhost:3389 silver   then RDP to localhost:3389
+  # (krfb-virtualmonitor above is view-only: it sends input through a portal
+  # session it never creates, so keyboard and mouse don't work.)
   # Don't also enable "Remote Desktop" in System Settings: that starts a
   # second krdpserver on the same port.
   flake.modules.nixos.plasma-rdp =
@@ -89,6 +92,7 @@
         fi
         exec ${pkgs.kdePackages.krdp}/bin/krdpserver \
           --plasma \
+          --address 127.0.0.1 \
           --virtual-monitor 1920x1080@1 \
           --certificate "$dir/cert.pem" \
           --certificate-key "$dir/key.pem" \

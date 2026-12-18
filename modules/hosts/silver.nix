@@ -37,7 +37,7 @@ in
 
         # desktop + headless remote access
         nixos.plasma
-        nixos.plasma-vnc
+        nixos.plasma-rdp
         nixos.packages
         nixos.containers # podman + distrobox (alice container)
         nixos.tailscale
