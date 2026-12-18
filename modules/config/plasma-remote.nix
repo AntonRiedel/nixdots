@@ -93,11 +93,29 @@
         exec ${pkgs.kdePackages.krdp}/bin/krdpserver \
           --plasma \
           --address 127.0.0.1 \
+          --quality 100 \
+          --static-quality \
           --virtual-monitor 1920x1080@1 \
           --certificate "$dir/cert.pem" \
           --certificate-key "$dir/key.pem" \
           --username "$USER" \
           --password "$(cat "$dir/password")"
+      '';
+
+      # KWin sometimes picks (and then remembers) a huge scale such as 300% for
+      # the virtual output, overriding the "@1" above. Force 100% once it exists.
+      fixScale = pkgs.writeShellScript "krdp-fix-scale" ''
+        doctor=${pkgs.kdePackages.libkscreen}/bin/kscreen-doctor
+        for _ in $(seq 30); do
+          ids=$($doctor -j 2>/dev/null \
+            | ${pkgs.jq}/bin/jq -r '.outputs[] | select(.name | startswith("Virtual-")) | .id')
+          if [ -n "$ids" ]; then
+            for id in $ids; do $doctor "output.$id.scale.1"; done
+            exit 0
+          fi
+          sleep 1
+        done
+        echo "no virtual output appeared; scale left unchanged" >&2
       '';
     in
     {
@@ -111,6 +129,8 @@
         unitConfig.ConditionPathExists = "%h/.config/krdp/password";
         serviceConfig = {
           ExecStart = start;
+          # "-" : a failed scale fix must not take the RDP server down.
+          ExecStartPost = "-${fixScale}";
           Restart = "on-failure";
           RestartSec = 5;
         };
