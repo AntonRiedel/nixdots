@@ -61,7 +61,16 @@ in
       # Plasma ships its own network applet.
       programs.nm-applet.enable = lib.mkForce false;
 
-      services.displayManager.defaultSession = "plasma";
+      # No monitor attached: log straight into Plasma so KWin is running for
+      # remote access, and log back in automatically if the session is ended.
+      services.displayManager = {
+        defaultSession = "plasma";
+        autoLogin = {
+          enable = true;
+          user = "anton";
+        };
+      };
+      services.displayManager.sddm.autoLogin.relogin = true;
 
       nixpkgs.hostPlatform = "x86_64-linux";
       system.stateVersion = "26.11";
