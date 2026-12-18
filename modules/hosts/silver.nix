@@ -89,6 +89,7 @@ in
           hm.firefox
           hm.cli-packages
           hm.dev-packages
+          hm.alice
         ];
       };
     };
