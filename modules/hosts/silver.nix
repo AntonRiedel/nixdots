@@ -61,16 +61,7 @@ in
       # Plasma ships its own network applet.
       programs.nm-applet.enable = lib.mkForce false;
 
-      # No monitor attached: log straight into Plasma so KWin is running for VNC,
-      # and log back in automatically if the session is ended over VNC.
-      services.displayManager = {
-        defaultSession = "plasma";
-        autoLogin = {
-          enable = true;
-          user = "anton";
-        };
-      };
-      services.displayManager.sddm.autoLogin.relogin = true;
+      services.displayManager.defaultSession = "plasma";
 
       nixpkgs.hostPlatform = "x86_64-linux";
       system.stateVersion = "26.11";
