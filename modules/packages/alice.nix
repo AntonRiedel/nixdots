@@ -32,8 +32,7 @@
         gpgcheck=0
         EOF
         dnf update -y
-        # entr: used by the tmuxp build windows
-        dnf install -y alice-o2-full-deps alibuild entr
+        dnf install -y alice-o2-full-deps alibuild
 
         # Environment for every login shell in the container (bash and zsh;
         # Alma's /etc/zprofile sources /etc/profile).
