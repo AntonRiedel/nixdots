@@ -4,7 +4,7 @@
     firefoxAddons = pkgs.nur.repos.rycee.firefox-addons;
 
     # work profile is default on work hosts, personal profile everywhere else
-    workHosts = ["ruby" "sapphire"];
+    workHosts = ["ruby" "sapphire" "silver"];
     isWorkDefault = builtins.elem osConfig.networking.hostName workHosts;
   in {
     # quick profile launchers, so switching profiles is "firefox-work" /
