@@ -41,6 +41,7 @@ in {
       nixos.containers
       nixos.tailscale
       nixos.fwupd
+      nixos.bambu-studio
     ];
 
     # host settings h
