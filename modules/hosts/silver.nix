@@ -68,6 +68,9 @@ in {
     };
     services.displayManager.sddm.autoLogin.relogin = true;
 
+    # Keep user services (hermes gateway) running independent of a login session.
+    users.users.anton.linger = true;
+
     nixpkgs.hostPlatform = "x86_64-linux";
     system.stateVersion = "26.11";
     home-manager.users.anton = {
@@ -87,6 +90,7 @@ in {
         hm.cli-packages
         hm.dev-packages
         hm.alice
+        hm.hermes
       ];
     };
   };
